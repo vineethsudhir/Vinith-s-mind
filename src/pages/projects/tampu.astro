@@ -1,0 +1,138 @@
+---
+import Base from '../../layouts/Base.astro';
+import { tampu } from '../../data/site';
+
+const actions = [
+  { label: 'Open the web app', href: tampu.web },
+  { label: 'Get the Android app', href: tampu.android },
+  { label: 'Source on GitHub', href: tampu.source },
+].filter((a) => a.href);
+---
+
+<Base
+  title="Tampu"
+  description="Tampu is a 24-hour weather meteogram for the web and Android, built by Vinith Sudhir."
+>
+  <article class="wrap">
+    <p class="kicker"><a href="/#projects-title">Projects</a></p>
+    <h1>Tampu</h1>
+    <p class="lede">
+      A weather app that puts the next 24 hours on one chart: temperature, UV, clouds, rain and wind, hour by
+      hour. It runs in the browser and on Android, where it also has a home screen widget.
+    </p>
+
+    {
+      actions.length > 0 && (
+        <ul class="actions">
+          {actions.map((a, i) => (
+            <li>
+              <a class={i === 0 ? 'primary' : undefined} href={a.href}>
+                {a.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <figure>
+      <img
+        src="/projects/tampu-meteogram.webp"
+        width="1400"
+        height="1196"
+        alt="Tampu's 24-hour forecast for Bengaluru: summary cards for temperature, UV, rain and wind above stacked charts for temperature and UV, cloud cover by height, and wind speed with gusts."
+        loading="lazy"
+      />
+      <figcaption>A 24-hour forecast for Bengaluru.</figcaption>
+    </figure>
+
+    <h2>What it does</h2>
+    <ul>
+      <li>
+        Shows the next 24 hours, today or tomorrow as one meteogram. Temperature and UV, cloud cover by height,
+        rain, and wind with gusts share a single time axis.
+      </li>
+      <li>Lets you compare forecast models: ECMWF, GFS and ICON, or an automatic best match.</li>
+      <li>Shows air quality, with city search tuned for India.</li>
+      <li>Saves the chart as a PNG you can share.</li>
+      <li>Installs as an app from the browser and keeps the last forecast for when you are offline.</li>
+      <li>On Android, adds a resizable home screen widget that draws the meteogram natively.</li>
+    </ul>
+
+    <h2>How it is built</h2>
+    <ul>
+      <li>React, TypeScript and Tailwind for the web app.</li>
+      <li>
+        A small Node.js and Express API in front of
+        <a href="https://open-meteo.com/">Open-Meteo</a>. It caches and rate-limits requests and sends the
+        app and the widget one compact forecast response.
+      </li>
+      <li>Capacitor for the Android app, with the widget written in Kotlin.</li>
+      <li>GitHub Actions builds the Android APK.</li>
+    </ul>
+  </article>
+</Base>
+
+<style>
+  .kicker {
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    margin: 2rem 0 0;
+  }
+  .kicker a {
+    color: var(--mist);
+  }
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0.25rem 0 1rem;
+  }
+  .lede {
+    font-size: 1.25rem;
+    color: var(--mist);
+  }
+  .actions {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .actions a {
+    display: inline-block;
+    font-family: var(--sans);
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+  }
+  .actions a.primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  figure {
+    margin: 0 0 2rem;
+  }
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--rule);
+  }
+  figcaption {
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    color: var(--mist);
+    margin-top: 0.5rem;
+  }
+  h2 {
+    font-size: 1.5rem;
+    margin: 2rem 0 0.75rem;
+  }
+  li {
+    margin-bottom: 0.4rem;
+  }
+</style>

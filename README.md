@@ -19,6 +19,8 @@ npm run dev        # open http://localhost:4321
 | --- | --- |
 | Your X (Twitter) handle, Strava, Substack and other profile links | `TWITTER`, `STRAVA_ID`, `substack` and `links` in `src/data/site.ts` |
 | The timeline, "What I built", and projects on the home page | `src/data/site.ts` |
+| The Tampu project page: web app, Android download and source links | `tampu` in `src/data/site.ts` |
+| The text on the Tampu project page | `src/pages/projects/tampu.astro` |
 | The text on the About page | `src/pages/about.astro` |
 | The headline and the text on the home page | `src/pages/index.astro` |
 | The colors and the fonts | `src/styles/global.css` |

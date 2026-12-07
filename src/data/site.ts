@@ -72,8 +72,23 @@ export const built = [
 
 export const projects = [
   {
+    title: 'Tampu',
+    href: '/projects/tampu/',
+    text: 'A 24-hour weather meteogram for the web and Android, with a home screen widget.',
+  },
+  {
     title: 'indic-book-translator',
     href: 'https://github.com/vineethsudhir/indic-book-translator',
     text: 'A pipeline that translates books into Kannada EPUB files.',
   },
 ];
+
+// Links for the Tampu project page (/projects/tampu/). Each button stays hidden while its link is empty.
+// web: the address of the live web app. android: where people can download the app
+// (a Play Store page or a GitHub release). source: the code on GitHub. It stays empty while
+// the repository is private; set it to https://github.com/vineethsudhir/TampuWeather if you make it public.
+export const tampu = {
+  web: 'https://tampuweather.ai.studio/',
+  android: '',
+  source: '',
+};
