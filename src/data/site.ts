@@ -4,6 +4,11 @@
 const TWITTER = 'VineethSudhir';
 const STRAVA_ID = '38678674';
 
+// Your Substack. It shows as "Newsletter" in the menu, as a subscribe note on the blog page,
+// and with your other profile links. Leave it empty to hide all of these.
+// If you move Substack to your own domain (for example blog.vinith.in), change it here.
+export const substack = 'https://substack.com/@vinithsudhir';
+
 export const strava = STRAVA_ID ? `https://www.strava.com/athletes/${STRAVA_ID}` : '';
 
 export const links = [
@@ -11,6 +16,7 @@ export const links = [
   { label: 'GitHub', href: 'https://github.com/vineethsudhir' },
   ...(TWITTER ? [{ label: 'X (Twitter)', href: `https://x.com/${TWITTER}` }] : []),
   ...(strava ? [{ label: 'Strava', href: strava }] : []),
+  ...(substack ? [{ label: 'Substack', href: substack }] : []),
 ];
 
 // Edit this file to update the home page. Newest entry first.
@@ -66,8 +72,23 @@ export const built = [
 
 export const projects = [
   {
+    title: 'Tampu',
+    href: '/projects/tampu/',
+    text: 'A 24-hour weather meteogram for the web and Android, with a home screen widget.',
+  },
+  {
     title: 'indic-book-translator',
     href: 'https://github.com/vineethsudhir/indic-book-translator',
     text: 'A pipeline that translates books into Kannada EPUB files.',
   },
 ];
+
+// Links for the Tampu project page (/projects/tampu/). Each button stays hidden while its link is empty.
+// web: the address of the live web app. android: where people can download the app
+// (a Play Store page or a GitHub release). source: the code on GitHub. It stays empty while
+// the repository is private; set it to https://github.com/vineethsudhir/TampuWeather if you make it public.
+export const tampu = {
+  web: 'https://tampuweather.ai.studio/',
+  android: '',
+  source: '',
+};
