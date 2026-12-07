@@ -1,0 +1,147 @@
+---
+import Base from '../../../layouts/Base.astro';
+
+const email = 'tampu@vinith.in';
+---
+
+<Base
+  title="Tampu privacy policy"
+  description="How Tampu, the weather app by Vinith Sudhir, handles your location and other data."
+>
+  <article class="wrap prose">
+    <p class="kicker"><a href="/projects/tampu/">Tampu</a></p>
+    <h1>Privacy policy</h1>
+    <p class="meta">
+      Effective date: <time datetime="2026-12-07">7 December 2026</time><br />
+      Developer: Vinith Sudhir<br />
+      Contact: <a href={`mailto:${email}`}>{email}</a>
+    </p>
+
+    <p>
+      Tampu (“the App”) is an independent weather forecast app for Android and the web. It does not need an
+      account, does not show ads, and does not sell your data or track you across other apps and websites.
+    </p>
+
+    <h2>1. Information the App processes</h2>
+    <ul>
+      <li>
+        <strong>Your location, if you choose to share it.</strong> When you tap the button to use your
+        location, the App asks your device for its position, only to get the forecast for where you are. On
+        Android you choose in the permission prompt whether to share your approximate or precise location. The
+        App uses your location only while you are using it, never in the background.
+      </li>
+      <li>
+        <strong>Places you search for.</strong> When you search for a city, the text you type is used to find
+        matching places and their coordinates.
+      </li>
+      <li>
+        <strong>Preferences and saved forecasts on your device.</strong> Your chosen city, weather model,
+        theme and units, and recent forecasts, are stored on your device so the App opens quickly and works
+        offline. The same applies to the place you pick for each home screen widget. This data stays on your
+        device. It is deleted when you clear the App's data or uninstall it (on the web, when you clear the
+        site's data in your browser).
+      </li>
+      <li>
+        <strong>Images you save.</strong> If you save a forecast as an image, the App saves the PNG file to
+        your device. The App does not read your existing photos or files.
+      </li>
+    </ul>
+
+    <h2>2. How forecasts are fetched</h2>
+    <p>
+      The App does not contact the weather service directly. It sends the coordinates of the place you are
+      looking at, or your search text, to Tampu's own server, which gets the forecast, air quality and place
+      search results from Open-Meteo and sends them back. The home screen widget does the same, in the
+      background, for the place you picked for it. The server is hosted by Google.
+    </p>
+    <ul>
+      <li>
+        To make the App faster, the server keeps recent results in memory for a short time: forecasts for 10
+        minutes, place searches for up to 24 hours. They are not written to a database or tied to you.
+      </li>
+      <li>
+        To stop abuse, the server counts requests per IP address for a short time, in memory. It does not
+        store IP addresses.
+      </li>
+      <li>
+        Like most web hosting, Google's infrastructure may keep standard request logs. These can include your
+        IP address and the address of each request, which contains the coordinates or the search text. The
+        developer does not use these logs to identify or track you.
+      </li>
+    </ul>
+
+    <h2>3. Information the App does not collect</h2>
+    <ul>
+      <li>No accounts, names, email addresses or phone numbers.</li>
+      <li>No advertising IDs, ad networks or cross-app tracking.</li>
+      <li>No analytics or crash reporting.</li>
+      <li>No history of your locations or of how you use the App.</li>
+    </ul>
+
+    <h2>4. Third-party services</h2>
+    <ul>
+      <li>
+        <strong>Open-Meteo</strong> (<a href="https://open-meteo.com/">open-meteo.com</a>) provides the
+        forecasts, air quality data and place search. It receives the coordinates and search text from Tampu's
+        server, not from your device, so it does not see your IP address. See
+        <a href="https://open-meteo.com/en/terms">Open-Meteo's terms and privacy information</a>.
+      </li>
+      <li>
+        <strong>Google</strong> hosts Tampu's server and the web app, as described in section 2. See
+        <a href="https://policies.google.com/privacy">Google's privacy policy</a>.
+      </li>
+    </ul>
+
+    <h2>5. Security and retention</h2>
+    <p>
+      All network requests are encrypted with HTTPS. The developer does not keep a user database, so no
+      personal data is stored by the developer beyond the short-lived caches and hosting logs described in
+      section 2.
+    </p>
+
+    <h2>6. Children</h2>
+    <p>
+      Tampu does not knowingly collect personal information from anyone, including children under the age of
+      13.
+    </p>
+
+    <h2>7. Changes to this policy</h2>
+    <p>
+      If an update changes how the App handles data, for example a new data provider or optional analytics,
+      this policy will be updated with a new effective date before that change is released.
+    </p>
+
+    <h2>8. Contact</h2>
+    <p>
+      If you have questions about this policy, email Vinith Sudhir at <a href={`mailto:${email}`}>{email}</a>.
+    </p>
+  </article>
+</Base>
+
+<style>
+  .kicker {
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    margin: 2rem 0 0;
+  }
+  .kicker a {
+    color: var(--mist);
+  }
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0.25rem 0 1rem;
+  }
+  .meta {
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    color: var(--mist);
+  }
+  h2 {
+    font-size: 1.375rem;
+    margin: 2.25rem 0 0.75rem;
+  }
+  li {
+    margin-bottom: 0.6rem;
+  }
+</style>

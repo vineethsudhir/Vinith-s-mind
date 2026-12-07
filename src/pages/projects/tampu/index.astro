@@ -1,6 +1,6 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { tampu } from '../../data/site';
+import Base from '../../../layouts/Base.astro';
+import { tampu } from '../../../data/site';
 
 const actions = [
   { label: 'Open the web app', href: tampu.web },
@@ -70,6 +70,10 @@ const actions = [
       <li>Capacitor for the Android app, with the widget written in Kotlin.</li>
       <li>GitHub Actions builds the Android APK.</li>
     </ul>
+
+    <p class="privacy">
+      Tampu has no accounts, ads or tracking. Read the <a href="/projects/tampu/privacy/">privacy policy</a>.
+    </p>
   </article>
 </Base>
 
@@ -134,5 +138,13 @@ const actions = [
   }
   li {
     margin-bottom: 0.4rem;
+  }
+  .privacy {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    color: var(--mist);
   }
 </style>
