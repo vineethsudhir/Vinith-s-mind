@@ -23,6 +23,13 @@ const email = 'tampu@vinith.in';
       advertisers or data brokers, or track you across other apps and websites.
     </p>
 
+    <p class="summary">
+      <strong>In short:</strong> to show you a forecast, Tampu collects your location (if you choose to share
+      it), the places you search for, and your IP address. They are used only to answer that request and are
+      not stored long term. Tampu's server keeps them only in memory, and Google's standard hosting logs keep
+      them only for a limited time. Section 2 has the details.
+    </p>
+
     <h2>1. Information the App processes</h2>
     <ul>
       <li>
@@ -69,7 +76,8 @@ const email = 'tampu@vinith.in';
       <li>
         Like most web hosting, Google's infrastructure may keep standard request logs. These can include your
         IP address and the address of each request, which contains the coordinates or the search text. The
-        developer does not use these logs to identify or track you.
+        logs are kept for a limited time and then deleted automatically. The developer does not use them to
+        identify or track you.
       </li>
     </ul>
 
@@ -135,6 +143,11 @@ const email = 'tampu@vinith.in';
     font-size: 2.5rem;
     font-weight: 800;
     margin: 0.25rem 0 1rem;
+  }
+  .summary {
+    padding: 1rem 1.25rem;
+    background: var(--band);
+    border-radius: 8px;
   }
   .meta {
     font-family: var(--sans);
