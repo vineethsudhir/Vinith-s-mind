@@ -19,8 +19,8 @@ const email = 'tampu@vinith.in';
 
     <p>
       Tampu (“the App”) is an independent weather and air quality forecast app for Android and the web. It
-      does not need an account, does not show ads, and does not sell, rent or share your data, or track you
-      across other apps and websites.
+      does not need an account, does not show ads, and does not sell or rent your data, share it with
+      advertisers or data brokers, or track you across other apps and websites.
     </p>
 
     <h2>1. Information the App processes</h2>
@@ -62,8 +62,9 @@ const email = 'tampu@vinith.in';
         minutes, place searches for up to 24 hours. They are not written to a database or tied to you.
       </li>
       <li>
-        To stop abuse, the server counts requests per IP address for a short time, in memory. It does not
-        store IP addresses.
+        To stop abuse, the server counts requests per IP address over one-minute windows. It keeps these
+        counts only in memory. They are never written to disk or a database, and they are cleared when the
+        server restarts.
       </li>
       <li>
         Like most web hosting, Google's infrastructure may keep standard request logs. These can include your
@@ -104,8 +105,8 @@ const email = 'tampu@vinith.in';
 
     <h2>6. Children</h2>
     <p>
-      Tampu does not knowingly collect personal information from anyone, including children under the age of
-      13.
+      Tampu does not knowingly collect personal information from anyone, including children under 13 or under
+      the age of digital consent where they live.
     </p>
 
     <h2>7. Changes to this policy</h2>
