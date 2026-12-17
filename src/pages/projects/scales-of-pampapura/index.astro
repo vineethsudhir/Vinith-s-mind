@@ -1,0 +1,170 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { pampapura } from '../../../data/site';
+
+const actions = [
+  { label: 'Play in your browser', href: pampapura.play },
+  { label: 'Source on GitHub', href: pampapura.source },
+].filter((a) => a.href);
+---
+
+<Base
+  title="Scales of Pampapura"
+  description="Scales of Pampapura is a 3D trading game set in 16th-century Vijayanagara (Hampi), by Vinith Sudhir. It plays in the browser and works offline."
+>
+  <article class="wrap">
+    <p class="kicker"><a href="/#projects-title">Projects</a></p>
+    <h1>Scales of Pampapura</h1>
+    <p class="lede">
+      A trading game set in Pampapura, the Vijayanagara capital we now call Hampi, in the early 1500s. You start
+      in Hampi Bazaar with 60 pana and no debt, and you have 28 days to decide what the empire will remember
+      you for.
+    </p>
+
+    {
+      actions.length > 0 && (
+        <ul class="actions">
+          {actions.map((a, i) => (
+            <li>
+              <a class={i === 0 ? 'primary' : undefined} href={a.href}>
+                {a.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <figure>
+      <img
+        src="/projects/pampapura-valley.webp"
+        width="950"
+        height="575"
+        alt="The game's map: a 3D model of the Hampi valley on a table, with labelled bazaars, toll gates, canals, the Virupaksha Temple, the Lotus Mahal, the Elephant Stables and Matanga Hill."
+      />
+      <figcaption>The valley, modelled like a museum relief table.</figcaption>
+    </figure>
+
+    <h2>How it plays</h2>
+    <ul>
+      <li>
+        Work for wages, buy your first cargo, and learn what sells dearer in which bazaar. As you go, you
+        unlock more of the city: five local bazaars, hired workers on fixed daily wages, <em>hundi</em> credit
+        from the merchant guild, and the toll gates to the international bazaar at Vitthala.
+      </li>
+      <li>
+        Every choice costs something: wages against uncertain sales, credit against debt, smuggling against
+        your <em>maryada</em>, your honour.
+      </li>
+      <li>
+        Four endings, from being banished beyond the city walls to a seat on the emperor's council.
+      </li>
+    </ul>
+
+    <figure>
+      <img
+        src="/projects/pampapura-bazaar.webp"
+        width="1280"
+        height="800"
+        alt="A scene from the game: the player stands on a street in Hampi Bazaar among stalls and walking townspeople, while a guild elder, Akkamma Settiti, explains how to start trading."
+        loading="lazy"
+      />
+      <figcaption>Day 1 in Hampi Bazaar.</figcaption>
+    </figure>
+
+    <h2>How it is built</h2>
+    <ul>
+      <li>
+        Every 3D model is built in code with Three.js. There are no model, texture or audio files. The music
+        is generated live in the browser with the Web Audio API, in Carnatic and Deccan styles.
+      </li>
+      <li>The whole game is about 210 KB compressed.</li>
+      <li>
+        It installs as an app and plays fully offline. On a phone it has handheld-style touch controls; on a
+        computer you use the keyboard and mouse.
+      </li>
+      <li>
+        Written in TypeScript and built with Vite. A simulation of 2,000 games checks that the economy is
+        balanced.
+      </li>
+    </ul>
+
+    <p class="note">
+      The game draws on historical accounts of Vijayanagara trade, coinage and guilds, and on the relief
+      models at the ASI museum in Kamalapura. It takes a few liberties with history, and says so in the game.
+    </p>
+  </article>
+</Base>
+
+<style>
+  .kicker {
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    margin: 2rem 0 0;
+  }
+  .kicker a {
+    color: var(--mist);
+  }
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0.25rem 0 1rem;
+    line-height: 1.1;
+  }
+  .lede {
+    font-size: 1.25rem;
+    color: var(--mist);
+  }
+  .actions {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .actions a {
+    display: inline-block;
+    font-family: var(--sans);
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+  }
+  .actions a.primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  figure {
+    margin: 0 0 2rem;
+  }
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--rule);
+  }
+  figcaption {
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    color: var(--mist);
+    margin-top: 0.5rem;
+  }
+  h2 {
+    font-size: 1.5rem;
+    margin: 2rem 0 0.75rem;
+  }
+  li {
+    margin-bottom: 0.4rem;
+  }
+  .note {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    color: var(--mist);
+  }
+</style>

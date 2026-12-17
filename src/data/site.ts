@@ -72,6 +72,11 @@ export const built = [
 
 export const projects = [
   {
+    title: 'Scales of Pampapura',
+    href: '/projects/scales-of-pampapura/',
+    text: 'A 3D trading game set in 16th-century Hampi. Plays in the browser, even offline.',
+  },
+  {
     title: 'Tampu',
     href: '/projects/tampu/',
     text: 'A 24-hour weather meteogram for the web and Android, with a home screen widget.',
@@ -91,4 +96,10 @@ export const tampu = {
   web: 'https://tampuweather.ai.studio/',
   android: '',
   source: '',
+};
+
+// Links for the Scales of Pampapura page (/projects/scales-of-pampapura/). Each button stays hidden while empty.
+export const pampapura = {
+  play: 'https://hampi.vinith.in/',
+  source: 'https://github.com/vineethsudhir/scales-of-pampapura',
 };
