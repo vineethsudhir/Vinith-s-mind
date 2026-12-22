@@ -74,7 +74,7 @@ export const projects = [
   {
     title: 'Scales of Pampapura',
     href: '/projects/scales-of-pampapura/',
-    text: 'A 3D trading game set in 16th-century Hampi. Plays in the browser, even offline.',
+    text: 'A 3D trading game set in 16th-century Hampi, in English and Kannada. Plays in the browser, even offline.',
   },
   {
     title: 'Tampu',
