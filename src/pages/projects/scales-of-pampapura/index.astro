@@ -1,0 +1,177 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { pampapura } from '../../../data/site';
+
+const actions = [
+  { label: 'Play in your browser', href: pampapura.play },
+  { label: 'Source on GitHub', href: pampapura.source },
+].filter((a) => a.href);
+---
+
+<Base
+  title="Scales of Pampapura"
+  description="Scales of Pampapura is a 3D trading game set in 16th-century Vijayanagara (Hampi), by Vinith Sudhir. Play it in the browser, in English or Kannada, even offline."
+>
+  <article class="wrap">
+    <p class="kicker"><a href="/#projects-title">Projects</a></p>
+    <h1>Scales of Pampapura</h1>
+    <p class="lede">
+      A trading game set in Pampapura, the Vijayanagara capital we now call Hampi, in the early 1500s. You
+      start in Hampi Bazaar as a young trader with 60 pana and no debt, and over four seasons you decide what
+      the empire will remember you for.
+    </p>
+
+    {
+      actions.length > 0 && (
+        <ul class="actions">
+          {actions.map((a, i) => (
+            <li>
+              <a class={i === 0 ? 'primary' : undefined} href={a.href}>
+                {a.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <figure>
+      <img
+        src="/projects/pampapura-valley.webp"
+        width="1220"
+        height="744"
+        alt="The game's map: a 3D model of the Hampi valley ringed by granite boulders, with labelled bazaars, toll gates, canals, the Virupaksha and Vitthala temples, the Lotus Mahal, the Elephant Stables, the Royal Palace and the Kamalapura Gatehouse."
+      />
+      <figcaption>The whole valley, modelled like a museum relief table.</figcaption>
+    </figure>
+
+    <h2>How it plays</h2>
+    <ul>
+      <li>
+        <strong>Game Mode</strong> is the trading challenge. Work for wages, buy your first sack of pepper,
+        and learn which bazaar pays more. Twenty short levels open up the city: hired helpers, guild
+        contracts, <em>hundi</em> credit, and the toll gates to the foreign merchants at Vitthala.
+      </li>
+      <li>
+        Every choice costs something: wages against uncertain sales, credit against debt, smuggling against
+        your <em>maryada</em>, your honour. Four times you take a side, and the game ends in one of four
+        ways, from banishment beyond the city walls to a seat on the emperor's council.
+      </li>
+      <li>
+        <strong>Story Mode</strong> is a walk through history with no risk. Every road is open, the king's
+        stipend keeps you from ruin, and you collect the stories of 17 monuments.
+      </li>
+      <li>You can play in English or Kannada, and switch with one tap.</li>
+      <li>
+        You don't need to read much: a golden arrow leads you to each goal, and the market marks good prices
+        to buy and sell.
+      </li>
+    </ul>
+
+    <figure>
+      <img
+        src="/projects/pampapura-bazaar.webp"
+        width="1280"
+        height="800"
+        alt="Day 1 of a game: the player stands on a street in Hampi Bazaar among stalls and townspeople, a golden arrow points the way, and a card reads: 1, First Coin. Dawn at Virupaksha: follow the golden arrow to your first honest coin."
+        loading="lazy"
+      />
+      <figcaption>Day 1 in Hampi Bazaar.</figcaption>
+    </figure>
+
+    <h2>How it is built</h2>
+    <ul>
+      <li>
+        Every 3D model is built in code with Three.js. There are no model, texture, font or audio files. The
+        music is generated live in the browser with the Web Audio API, in Carnatic and Deccan styles.
+      </li>
+      <li>The whole game is about 250 KB compressed, with both languages included.</li>
+      <li>
+        It installs as an app and plays fully offline. On a phone it has handheld-style touch controls; on a
+        computer you can play with the keyboard alone, or with the mouse.
+      </li>
+      <li>
+        Written in TypeScript and built with Vite. A simulation of 2,000 games checks that the economy is
+        balanced.
+      </li>
+    </ul>
+
+    <p class="note">
+      The game draws on historical accounts of Vijayanagara trade, coinage and guilds, and on the relief
+      models at the ASI museum in Kamalapura. It takes a few liberties with history, and says so in the game.
+    </p>
+  </article>
+</Base>
+
+<style>
+  .kicker {
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    margin: 2rem 0 0;
+  }
+  .kicker a {
+    color: var(--mist);
+  }
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0.25rem 0 1rem;
+    line-height: 1.1;
+  }
+  .lede {
+    font-size: 1.25rem;
+    color: var(--mist);
+  }
+  .actions {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .actions a {
+    display: inline-block;
+    font-family: var(--sans);
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+  }
+  .actions a.primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  figure {
+    margin: 0 0 2rem;
+  }
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--rule);
+  }
+  figcaption {
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    color: var(--mist);
+    margin-top: 0.5rem;
+  }
+  h2 {
+    font-size: 1.5rem;
+    margin: 2rem 0 0.75rem;
+  }
+  li {
+    margin-bottom: 0.4rem;
+  }
+  .note {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    color: var(--mist);
+  }
+</style>

@@ -22,6 +22,8 @@ npm run dev        # open http://localhost:4321
 | The Tampu project page: web app, Android download and source links | `tampu` in `src/data/site.ts` |
 | The text on the Tampu project page | `src/pages/projects/tampu/index.astro` |
 | The Tampu privacy policy (vinith.in/projects/tampu/privacy/) | `src/pages/projects/tampu/privacy.astro`. Change the effective date when you change the policy. |
+| The Scales of Pampapura page: play and source links | `pampapura` in `src/data/site.ts` |
+| The text on the Scales of Pampapura page | `src/pages/projects/scales-of-pampapura/index.astro` |
 | The text on the About page | `src/pages/about.astro` |
 | The headline and the text on the home page | `src/pages/index.astro` |
 | The colors and the fonts | `src/styles/global.css` |
