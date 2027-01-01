@@ -49,7 +49,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-IN', { year: 'numeric', month:
       {
         projects.map((p) => (
           <li>
-            <a href={p.href}>{p.title}</a>: {p.text}
+            {p.href ? <a href={p.href}>{p.title}</a> : p.title}: {p.text}
           </li>
         ))
       }

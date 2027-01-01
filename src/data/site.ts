@@ -71,6 +71,13 @@ export const built = [
 ];
 
 export const projects = [
+  // Cavel's code is private and it has no public address yet, so it shows without a link.
+  // Put its web address in href when it launches.
+  {
+    title: 'Cavel',
+    href: '',
+    text: 'Case, hearing and task management for Indian law firms, on the web and Android. In progress.',
+  },
   {
     title: 'Scales of Pampapura',
     href: '/projects/scales-of-pampapura/',
